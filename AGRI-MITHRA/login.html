@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - AgriMithra</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Login Page Style */
+    .login-container {
+      max-width: 380px;
+      margin: 5rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .login-container h2 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+    }
+    .login-container input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .login-container button {
+      width: 95%;
+      padding: 10px;
+      background: #2e7d32;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .login-container button:hover {
+      background: #1b5e20;
+    }
+    .login-container p {
+      margin-top: 10px;
+    }
+    .login-container a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🌾 AgriMithra</div>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="login-container">
+    <h2>Login to AgriMithra</h2>
+    <form id="loginForm">
+      <input type="text" id="emailOrPhone" placeholder="Email or Phone Number" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="signup.html">Signup</a></p>
+  </div>
+
+  <script>
+    // 🧠 Login Validation
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      
+      const emailOrPhone = document.getElementById("emailOrPhone").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phoneRegex = /^[0-9]{10}$/;
+      const emailRegex = /^[^@]+@[^@]+\.[a-z]{2,}$/;
+
+      if(!emailRegex.test(emailOrPhone) && !phoneRegex.test(emailOrPhone)){
+        alert("Please enter a valid Email or 10-digit Phone Number!");
+        return;
+      }
+      if(password.length < 6){
+        alert("Password must be at least 6 characters long!");
+        return;
+      }
+
+      alert("✅ Login successful! Redirecting to home...");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
